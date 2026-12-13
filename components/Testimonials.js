@@ -1,37 +1,58 @@
 "use client";
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { testimonials as t } from "@/lib/data";
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import { testimonials } from "@/lib/data";
+
 export default function Testimonials() {
-  const [i, setI] = useState(0),
-    q = t[i];
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = setTimeout(
+      () => setActive((active + 1) % testimonials.length),
+      6000,
+    );
+    return () => clearTimeout(timer);
+  }, [active, paused]);
+
   return (
     <section>
       <h2>Our track record</h2>
-      <AnimatePresence mode="wait">
-        <motion.blockquote
-          key={i}
-          initial={{ opacity: 0, x: 30 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -30 }}
-        >
-          <p>“{q.text}”</p>
-          <footer>
-            <b>{q.name}</b>
-            <br />
-            {q.role}
-          </footer>
-        </motion.blockquote>
-      </AnimatePresence>
-      <div className="row">
-        {t.map((x, n) => (
-          <button
-            key={x.name}
-            className="chip"
-            aria-pressed={n === i}
-            onClick={() => setI(n)}
+      <div
+        style={{ display: "grid" }}
+        onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
+        onPointerLeave={() => setPaused(false)}
+      >
+        {testimonials.map((item, i) => (
+          <motion.blockquote
+            key={item.name}
+            style={{ gridArea: "1 / 1" }}
+            initial={false}
+            animate={
+              i === active
+                ? { opacity: 1, x: 0, visibility: "visible" }
+                : { opacity: 0, x: 30, transitionEnd: { visibility: "hidden" } }
+            }
           >
-            {x.name}
+            <p>“{item.text}”</p>
+            <footer>
+              <b>{item.name}</b>
+              <br />
+              {item.role}
+            </footer>
+          </motion.blockquote>
+        ))}
+      </div>
+      <div className="row">
+        {testimonials.map((item, i) => (
+          <button
+            key={item.name}
+            className="chip"
+            aria-pressed={i === active}
+            onClick={() => setActive(i)}
+          >
+            {item.name}
           </button>
         ))}
       </div>

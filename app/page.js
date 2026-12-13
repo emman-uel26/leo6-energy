@@ -1,5 +1,5 @@
 import Link from "next/link";
-import SolarScene from "@/components/SolarScene";
+import Hero from "@/components/Hero";
 import Testimonials from "@/components/Testimonials";
 import Cards from "@/components/Cards";
 import { about, expertise, img, WA } from "@/lib/data";
@@ -20,24 +20,7 @@ const offers = [
 export default function Home() {
   return (
     <>
-      <div className="hero">
-        <SolarScene />
-        <div className="copy">
-          <h1>Switch over to solar energy. Let’s light up your world.</h1>
-          <p>
-            Providing affordable and high-quality solar energy solutions while
-            also developing new products using cutting-edge technology.
-          </p>
-          <div className="row">
-            <Link className="btn" href="/about">
-              Learn more
-            </Link>
-            <Link className="btn ghost" href="/contact">
-              Hire us
-            </Link>
-          </div>
-        </div>
-      </div>
+      <Hero />
       <section className="grid">
         {offers.map(([h, p]) => (
           <div key={h}>
